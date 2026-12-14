@@ -17,13 +17,19 @@
     var ct = await cr.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, enc.encode(JSON.stringify(objeto)));
     return { v: 1, alg: "PBKDF2-SHA256/AES-256-GCM", iter: ITER, salt: b64(salt), iv: b64(iv), datos: b64(ct) };
   }
+  // Vuelve a cifrar con una clave ya derivada (misma sal), con IV nuevo.
+  async function cifrarConClave(objeto, k, paqueteBase) {
+    var iv = cr.getRandomValues(new Uint8Array(12));
+    var ct = await cr.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, enc.encode(JSON.stringify(objeto)));
+    return { v: 1, alg: "PBKDF2-SHA256/AES-256-GCM", iter: paqueteBase.iter, salt: paqueteBase.salt, iv: b64(iv), datos: b64(ct) };
+  }
   async function claveDesdeContrasena(paquete, clave) { return derivar(clave, unb64(paquete.salt), paquete.iter); }
   async function exportarClave(k) { return b64(await cr.subtle.exportKey("raw", k)); }
-  async function importarClave(s) { return cr.subtle.importKey("raw", unb64(s), "AES-GCM", true, ["decrypt"]); }
+  async function importarClave(s) { return cr.subtle.importKey("raw", unb64(s), "AES-GCM", true, ["encrypt", "decrypt"]); }
   async function descifrar(paquete, k) {
     var pt = await cr.subtle.decrypt({ name: "AES-GCM", iv: unb64(paquete.iv) }, k, unb64(paquete.datos));
     return JSON.parse(dec.decode(pt));
   }
-  var api = { cifrar: cifrar, descifrar: descifrar, claveDesdeContrasena: claveDesdeContrasena, exportarClave: exportarClave, importarClave: importarClave };
+  var api = { cifrar: cifrar, cifrarConClave: cifrarConClave, descifrar: descifrar, claveDesdeContrasena: claveDesdeContrasena, exportarClave: exportarClave, importarClave: importarClave };
   if (typeof module !== "undefined") module.exports = api; else raiz.SC2N_CRIPTO = api;
 })(this);

@@ -37,7 +37,18 @@
     </div>
   </header>
 
+  <div id="pendientes" class="pendientes" hidden>
+    <div class="pendientes-inner">
+      <strong id="pendientes-texto"></strong>
+      <span id="pendientes-msg"></span>
+      <span class="acciones"><button id="btn-publicar" type="button">Publicar</button> <button id="btn-descartar" type="button" class="sec">Descartar</button></span>
+    </div>
+    <ul id="pendientes-lista"></ul>
+  </div>
+
   <main>
+    <section id="avisos" class="panel avisos" hidden></section>
+
     <section class="tarjetas">
       <article class="tarjeta servicio">
         <div class="av" id="hoy-servicio-av"></div>
@@ -100,30 +111,91 @@
 
   <footer>
     <p id="ciclo"></p>
-    <p><button id="btn-gestion" type="button" class="enlace">Gestionar datos</button> · <button id="btn-salir" type="button" class="enlace">Cerrar sesión</button></p>
+    <p><button id="btn-gestion" type="button" class="enlace">Gestionar servicios</button> · <button id="btn-salir" type="button" class="enlace">Cerrar sesión</button></p>
   </footer>
   </div>
 
   <div id="gestion" class="modal" hidden>
     <div class="modal-caja">
-      <h2>Gestionar datos</h2>
-      <p class="nota">Edita el escalafón, la fecha de referencia o añade cambios (permutas). Al generar, se descarga un <code>datos.enc.json</code> cifrado que hay que subir al repositorio. Los datos nunca se guardan en claro en GitHub.</p>
-      <p class="nota">Cambio puntual: añade en <code>cambios</code> algo como <code>{"semana": "2027-01-04", "servicio": "Sgto. Pablo Junco Fernández", "motivo": "Permuta"}</code>.</p>
-      <textarea id="gestion-json" spellcheck="false"></textarea>
-      <div class="fila">
-        <input id="gestion-clave" type="password" placeholder="Contraseña (actual o nueva)" autocomplete="new-password">
-        <input id="gestion-clave2" type="password" placeholder="Repite la contraseña" autocomplete="new-password">
+      <div class="modal-cab">
+        <h2>Gestionar servicios</h2>
+        <button id="btn-gestion-cerrar" type="button" class="sec mini">Cerrar</button>
       </div>
-      <p id="gestion-msg" class="nota aviso"></p>
-      <div class="fila">
-        <button id="btn-gestion-generar" type="button">Generar datos.enc.json</button>
-        <button id="btn-gestion-cerrar" type="button" class="sec">Cerrar</button>
-      </div>
+      <nav class="pestanas">
+        <button type="button" data-p="permuta">Permuta</button>
+        <button type="button" data-p="sustitucion">Sustitución</button>
+        <button type="button" data-p="ausencia">Ausencia</button>
+        <button type="button" data-p="registro">Registro</button>
+        <button type="button" data-p="ajustes">Ajustes</button>
+      </nav>
+
+      <section id="p-permuta" class="pestana">
+        <p class="nota">Dos compañeros se intercambian una semana de servicio. Cada uno hace la del otro. La reserva se recalcula sola.</p>
+        <div class="rejilla">
+          <label>Compañero A<select id="pm-a"></select></label>
+          <label>Semana de A<select id="pm-sa"></select></label>
+          <label>Compañero B<select id="pm-b"></select></label>
+          <label>Semana de B<select id="pm-sb"></select></label>
+        </div>
+        <label>Motivo (opcional)<input id="pm-motivo" type="text" placeholder="Ej.: vacaciones de A"></label>
+        <button id="btn-pm" type="button">Aplicar permuta</button>
+        <p id="pm-msg" class="nota"></p>
+      </section>
+
+      <section id="p-sustitucion" class="pestana" hidden>
+        <p class="nota">Asigna una semana concreta a otra persona (por ejemplo, para cubrir una ausencia). Si esa semana ya tenía un cambio, se sustituye.</p>
+        <div class="rejilla">
+          <label>Semana<select id="su-semana"></select></label>
+          <label>La hace<select id="su-persona"></select></label>
+        </div>
+        <label>Motivo (opcional)<input id="su-motivo" type="text" placeholder="Ej.: cubre permiso de Junco"></label>
+        <button id="btn-su" type="button">Aplicar cambio</button>
+        <p id="su-msg" class="nota"></p>
+      </section>
+
+      <section id="p-ausencia" class="pestana" hidden>
+        <p class="nota">Registra cuándo alguien no está disponible. La app avisará si le coincide con un servicio o una reserva.</p>
+        <div class="rejilla">
+          <label>Persona<select id="au-persona"></select></label>
+          <label>Tipo<select id="au-tipo"><option>Vacaciones</option><option>Permiso</option><option>Comisión de servicio</option><option>Curso</option><option>Baja</option><option>Otro</option></select></label>
+          <label>Desde<input id="au-desde" type="date"></label>
+          <label>Hasta<input id="au-hasta" type="date"></label>
+        </div>
+        <label>Nota (opcional)<input id="au-nota" type="text"></label>
+        <button id="btn-au" type="button">Registrar ausencia</button>
+        <p id="au-msg" class="nota"></p>
+      </section>
+
+      <section id="p-registro" class="pestana" hidden>
+        <h3>Cambios y permutas</h3>
+        <ul id="rg-cambios" class="registro"></ul>
+        <h3>Ausencias</h3>
+        <ul id="rg-ausencias" class="registro"></ul>
+      </section>
+
+      <section id="p-ajustes" class="pestana" hidden>
+        <h3>Llave de GitHub para publicar</h3>
+        <p class="nota">Solo la necesitan quienes publican cambios. Se guarda únicamente en este dispositivo. Repositorio: <code id="aj-repo"></code>. <span id="aj-token-estado"></span></p>
+        <div class="fila"><input id="aj-token" type="password" placeholder="github_pat_…" autocomplete="off"><button id="btn-aj-token" type="button">Guardar llave</button></div>
+        <h3>Cambiar la contraseña de la app</h3>
+        <div class="fila">
+          <input id="aj-clave" type="password" placeholder="Contraseña nueva" autocomplete="new-password">
+          <input id="aj-clave2" type="password" placeholder="Repítela" autocomplete="new-password">
+          <button id="btn-aj-clave" type="button" class="sec">Cambiar al publicar</button>
+        </div>
+        <details>
+          <summary>Edición avanzada (escalafón, fecha de referencia…)</summary>
+          <textarea id="aj-json" spellcheck="false"></textarea>
+          <div class="fila"><button id="btn-aj-json" type="button" class="sec">Aplicar</button><button id="btn-aj-descargar" type="button" class="sec">Descargar datos.enc.json</button></div>
+        </details>
+        <p id="aj-msg" class="nota"></p>
+      </section>
     </div>
   </div>
 
   <script src="cripto.js"></script>
   <script src="app.js"></script>
+  <script src="gestion.js"></script>
   <script src="auth.js"></script>
 </body>
 </html>

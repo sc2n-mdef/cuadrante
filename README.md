@@ -13,18 +13,24 @@ cifrados con AES-256-GCM y una clave derivada de la contraseña (PBKDF2-SHA256, 
 La página pide la contraseña y descifra los datos en el propio navegador. Sin la contraseña,
 el enlace solo muestra la pantalla de acceso.
 
-## Cómo actualizar los datos (escalafón, permutas, contraseña)
-1. Entra en la app y pulsa **Gestionar datos** (pie de página).
-2. Edita el JSON: `escalafon` (de más antiguo a más moderno), `fechaInicio` + `primeroDeServicio`
-   (quién entra ese lunes), `cambios` (permutas puntuales; la reserva se recalcula sola).
-3. Escribe la contraseña (la misma u otra nueva) y pulsa **Generar datos.enc.json**.
-4. En GitHub: **Add file → Upload files**, sube el archivo descargado sustituyendo al actual y confirma.
+## Gestionar servicios (permutas, sustituciones, ausencias)
+Pie de página → **Gestionar servicios**:
+- **Permuta**: dos compañeros se intercambian una semana de servicio.
+- **Sustitución**: una semana concreta la hace otra persona.
+- **Ausencia**: vacaciones, permisos, comisiones… La app avisa arriba si coincide con un servicio o una reserva.
+- **Registro**: lista de cambios y ausencias, con opción de quitarlos.
+- **Ajustes**: llave de GitHub, cambio de contraseña y edición avanzada (escalafón, fecha de referencia).
 
-Alternativa por consola: `node herramientas/cifrar.js datos.json "contraseña" > datos.enc.json`
-(no subas nunca `datos.json`).
+Los cambios se ven al momento en tu pantalla y aparece una barra amarilla para **Publicar**.
+Al publicar, la app vuelve a cifrar los datos y guarda `datos.enc.json` en este repositorio;
+GitHub Pages lo publica para todos en uno o dos minutos.
 
-## Funciones
-- Quién está de servicio y de reserva hoy, y cuándo es el relevo.
-- Cuadrante de 8 a 52 semanas, filtrable por persona.
-- Exportar a calendario (.ics) los servicios de una persona o de todos.
-- Imprimir el cuadrante.
+### Llave de GitHub (solo para quienes publican)
+Crear en GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token:
+- Repository access: *Only select repositories* → `cuadrante-sc2n-web`
+- Permissions → Repository permissions → **Contents: Read and write**
+
+Se pega una vez en Ajustes y queda guardada solo en ese dispositivo.
+
+Alternativa sin llave: Ajustes → Edición avanzada → *Descargar datos.enc.json* y subirlo a mano
+(Add file → Upload files).
