@@ -10,7 +10,7 @@
   function repo() {
     var h = location.hostname, p = location.pathname.split("/").filter(Boolean);
     if (/\.github\.io$/.test(h) && p.length) return { owner: h.split(".")[0], repo: p[0] };
-    return { owner: "anavhoy88", repo: "cuadrante-sc2n-web" };
+    return { owner: "sc2n-mdef", repo: "cuadrante" };
   }
   function token() { try { return localStorage.getItem(LS_TOKEN) || ""; } catch (e) { return ""; } }
 

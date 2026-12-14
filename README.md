@@ -1,6 +1,6 @@
 # Cuadrante de servicio SC2N-MDEF
 
-App web estática (GitHub Pages) para saber quién está de servicio SC2N-MDEF.
+App web estática (GitHub Pages, https://sc2n-mdef.github.io/cuadrante/) para saber quién está de servicio SC2N-MDEF.
 
 ## Reglas que aplica
 - 8 personas en rotación por orden de escalafón; cada servicio dura una semana completa, de **lunes a domingo**.
@@ -27,7 +27,7 @@ GitHub Pages lo publica para todos en uno o dos minutos.
 
 ### Llave de GitHub (solo para quienes publican)
 Crear en GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token:
-- Repository access: *Only select repositories* → `cuadrante-sc2n-web`
+- Repository access: *Only select repositories* → `cuadrante` (propietario: organización `sc2n-mdef`)
 - Permissions → Repository permissions → **Contents: Read and write**
 
 Se pega una vez en Ajustes y queda guardada solo en ese dispositivo.
