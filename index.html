@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#003764">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <title>Servicio SC2N-MDEF</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="acceso" class="acceso" hidden>
+    <form id="form-acceso" class="acceso-caja">
+      <div class="acceso-logos">
+        <img src="img/rokiski-blanco.png" alt="Emblema del Ejército del Aire y del Espacio" width="120">
+        <img src="img/escarapela.svg" alt="Escarapela de España" width="44" height="44">
+      </div>
+      <h1>Servicio SC2N-MDEF</h1>
+      <label for="contrasena">Contraseña</label>
+      <input id="contrasena" type="password" autocomplete="current-password" required>
+      <label class="check"><input id="recordar" type="checkbox" checked> Recordar en este dispositivo</label>
+      <button id="btn-entrar" type="submit">Entrar</button>
+      <p id="acceso-error" class="error" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+  <header class="app-header">
+    <div class="header-inner">
+      <img class="rokiski" src="img/rokiski-blanco.png" alt="Emblema del Ejército del Aire y del Espacio" width="112" height="50">
+      <div class="titulos">
+        <h1 id="titulo">Servicio SC2N-MDEF</h1>
+        <p id="semana-actual" class="sub"></p>
+      </div>
+      <img class="escarapela" src="img/escarapela.svg" alt="Escarapela de España" width="46" height="46">
+    </div>
+  </header>
+
+  <main>
+    <section class="tarjetas">
+      <article class="tarjeta servicio">
+        <div class="av" id="hoy-servicio-av"></div>
+        <div>
+          <h2>De servicio</h2>
+          <p class="nombre" id="hoy-servicio"></p>
+          <p class="nota" id="hoy-relevo"></p>
+          <p class="nota aviso" id="hoy-cambio"></p>
+        </div>
+      </article>
+      <article class="tarjeta reserva">
+        <div class="av" id="hoy-reserva-av"></div>
+        <div>
+          <h2>De reserva</h2>
+          <p class="nombre" id="hoy-reserva"></p>
+          <p class="nota">Entra de servicio el próximo lunes.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel nombramiento">
+      <h2>Nombramiento</h2>
+      <p>Lo realizan los dos más modernos del escalafón: <strong id="responsables"></strong>.</p>
+    </section>
+
+    <section class="panel">
+      <div class="cabecera">
+        <h2>Cuadrante</h2>
+        <div class="controles">
+          <label>Persona
+            <select id="selector-persona"><option value="">Todas</option></select>
+          </label>
+          <label>Semanas
+            <select id="num-semanas">
+              <option value="8">8</option>
+              <option value="16" selected>16</option>
+              <option value="26">26</option>
+              <option value="52">52</option>
+            </select>
+          </label>
+          <button id="btn-ics" type="button">Añadir al calendario</button>
+          <button id="btn-imprimir" class="sec" type="button">Imprimir</button>
+        </div>
+      </div>
+      <div id="persona-info" class="persona" hidden></div>
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Semana (lunes – domingo)</th><th>Servicio</th><th>Reserva</th></tr></thead>
+          <tbody id="tabla-cuadrante"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Escalafón</h2>
+      <p class="nota">De más antiguo (1) a más moderno.</p>
+      <ol id="lista-escalafon" class="escalafon"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p id="ciclo"></p>
+    <p><button id="btn-gestion" type="button" class="enlace">Gestionar datos</button> · <button id="btn-salir" type="button" class="enlace">Cerrar sesión</button></p>
+  </footer>
+  </div>
+
+  <div id="gestion" class="modal" hidden>
+    <div class="modal-caja">
+      <h2>Gestionar datos</h2>
+      <p class="nota">Edita el escalafón, la fecha de referencia o añade cambios (permutas). Al generar, se descarga un <code>datos.enc.json</code> cifrado que hay que subir al repositorio. Los datos nunca se guardan en claro en GitHub.</p>
+      <p class="nota">Cambio puntual: añade en <code>cambios</code> algo como <code>{"semana": "2027-01-04", "servicio": "Sgto. Pablo Junco Fernández", "motivo": "Permuta"}</code>.</p>
+      <textarea id="gestion-json" spellcheck="false"></textarea>
+      <div class="fila">
+        <input id="gestion-clave" type="password" placeholder="Contraseña (actual o nueva)" autocomplete="new-password">
+        <input id="gestion-clave2" type="password" placeholder="Repite la contraseña" autocomplete="new-password">
+      </div>
+      <p id="gestion-msg" class="nota aviso"></p>
+      <div class="fila">
+        <button id="btn-gestion-generar" type="button">Generar datos.enc.json</button>
+        <button id="btn-gestion-cerrar" type="button" class="sec">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cripto.js"></script>
+  <script src="app.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

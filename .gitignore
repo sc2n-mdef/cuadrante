@@ -1,0 +1,4 @@
+# Nunca subir datos en claro
+datos.json
+datos-claro.json
+*.claro.json

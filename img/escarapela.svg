@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Escarapela de España">
+  <circle cx="50" cy="50" r="48" fill="#AA151B" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="50" cy="50" r="31" fill="#F1BF00"/>
+  <circle cx="50" cy="50" r="15" fill="#AA151B"/>
+</svg>
