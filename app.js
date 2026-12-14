@@ -111,9 +111,9 @@
 
   function renderCuadrante() {
     var tb = $("tabla-cuadrante"); tb.innerHTML = "";
-    var actual = lunesDe(hoyUTC()), desde = actual - 2 * SEMANA, n = +$("num-semanas").value;
+    var actual = lunesDe(hoyUTC()), desde = actual - SEMANA, n = +$("num-semanas").value;
     function marca(nombre) { return filtro && nombre === filtro ? el("mark", { text: nombre }) : document.createTextNode(nombre); }
-    for (var i = 0; i < n + 2; i++) {
+    for (var i = 0; i < n + 1; i++) {
       var w = M.semana(desde + i * SEMANA);
       var tr = el("tr", { class: (w.lunes === actual ? "actual " : "") + (w.lunes < actual ? "pasada" : "") });
       tr.appendChild(el("td", {}, [el("span", { class: "sem", text: "S" + numSemanaISO(w.lunes) }), " " + rango(w.lunes)]));
