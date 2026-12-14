@@ -114,3 +114,4 @@ button.mini{padding:.2rem .55rem;font-size:.8rem}
 details summary{cursor:pointer;font-size:.88rem;font-weight:600;margin-top:.4rem}
 details textarea{width:100%;margin-top:.4rem}
 body:has(#pendientes:not([hidden])){padding-bottom:9rem}
+.app-header{padding-top:env(safe-area-inset-top)}.acceso{padding-top:max(1rem,env(safe-area-inset-top))}
